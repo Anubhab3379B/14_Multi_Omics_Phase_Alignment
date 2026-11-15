@@ -298,3 +298,23 @@ def restrict_graph_to_genes(
 import re
 
 
+def parse_genomic_coordinate(coord_str: str) -> tuple[str, int, int] | None:
+    """Parse genomic coordinate string into (chrom, start, end).
+
+    Supports formats:
+      - 'chr1:1000-2000'
+      - 'chr1-1000-2000'
+      - 'chr1_1000_2000'
+      - '1:1000-2000'
+      - 'chrX-500-1500'
+
+    Parameters
+    ----------
+    coord_str : str
+        Peak coordinate string.
+
+    Returns
+    -------
+    (chrom, start, end) : tuple[str, int, int] or None
+        Normalized chromosome ('chr1', 'chr2', etc.) and coordinates.
+    """
