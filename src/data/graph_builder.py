@@ -318,3 +318,23 @@ def parse_genomic_coordinate(coord_str: str) -> tuple[str, int, int] | None:
     (chrom, start, end) : tuple[str, int, int] or None
         Normalized chromosome ('chr1', 'chr2', etc.) and coordinates.
     """
+    pattern = r"^(chr[0-9xym]+|[0-9xym]+)[-:_ ]+([0-9]+)[-:_ ]+([0-9]+)$"
+    match = re.match(pattern, coord_str.strip(), re.IGNORECASE)
+    if match:
+        chrom, start, end = match.groups()
+        chrom = chrom.lower()
+        if not chrom.startswith("chr"):
+            chrom = f"chr{chrom}"
+        return chrom, int(start), int(end)
+    return None
+
+
+def get_canonical_gene_tss(
+    gene_list: list[str],
+    species: int = 9606,
+) -> dict[str, tuple[str, int]]:
+    """Return canonical Transcription Start Site (TSS) coordinates for genes.
+
+    Provides curated genomic TSS positions (GRCh38 for human 9606; GRCm38/39
+    for mouse 10090) for core marker, developmental, and highly variable genes.
+    For unannotated genes, a deterministic chromosome assignment based on gene
