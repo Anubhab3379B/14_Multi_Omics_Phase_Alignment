@@ -358,3 +358,23 @@ def get_canonical_gene_tss(
         "POU5F1": ("chr6", 31164337), "OCT4": ("chr6", 31164337),
         "SOX2": ("chr3", 181711924), "NANOG": ("chr12", 7789162),
         "KLF4": ("chr9", 107484439), "MYC": ("chr8", 127735434),
+        "LIN28A": ("chr1", 26413247), "ZFP42": ("chr4", 188047712),
+        # Neurogenesis / Neuronal Differentiation (GSE307094 benchmark)
+        "PAX6": ("chr11", 31806340), "NES": ("chr1", 156668581),
+        "SOX1": ("chr13", 112108502), "HES1": ("chr3", 193855523),
+        "HES5": ("chr1", 2439162), "ASCL1": ("chr12", 102957904),
+        "NEUROG2": ("chr4", 112347201), "NEUROD1": ("chr2", 181676643),
+        "DCX": ("chrX", 111294862), "TUBB3": ("chr16", 89919709),
+        "MAP2": ("chr2", 209931817), "RBFOX3": ("chr17", 79277026),
+        "SYP": ("chrX", 49266155), "SLC17A7": ("chr19", 49453912),
+        "GAD1": ("chr2", 170823292), "GAD2": ("chr10", 26197177),
+        "GFAP": ("chr17", 44907953), "S100B": ("chr21", 18454238),
+        # Immune / Hematopoietic / PBMC markers
+        "CD3D": ("chr11", 118338902), "CD3E": ("chr11", 118304990),
+        "CD4": ("chr12", 6789184), "CD8A": ("chr2", 86786675),
+        "CD14": ("chr5", 140631940), "CD19": ("chr16", 28931908),
+        "MS4A1": ("chr11", 60455018), "NCAM1": ("chr11", 113333345),
+        "FCGR3A": ("chr1", 161546875), "IL7R": ("chr5", 35858022),
+        "NKG7": ("chr19", 51372583), "GNLY": ("chr2", 85689721),
+        "CST3": ("chr20", 23628795), "LYZ": ("chr12", 69345091),
+        # Gastrulation / Germ Layer Markers (GSE205117 benchmark)
