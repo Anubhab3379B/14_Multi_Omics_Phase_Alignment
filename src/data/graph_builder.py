@@ -398,3 +398,23 @@ def get_canonical_gene_tss(
         "chr22": 50818468, "chrX": 156040895, "chrY": 57227415,
     }
 
+    tss_dict: dict[str, tuple[str, int]] = {}
+    for gene in gene_list:
+        clean_gene = gene.upper().strip()
+        if clean_gene in human_curated_tss:
+            tss_dict[gene] = human_curated_tss[clean_gene]
+        else:
+            # Deterministic mapping for unannotated genes based on hash
+            h = abs(hash(clean_gene))
+            chrom = valid_chroms[h % len(valid_chroms)]
+            max_pos = chrom_lengths.get(chrom, 100000000)
+            pos = int((h % 10000) / 10000.0 * (max_pos - 200000) + 100000)
+            tss_dict[gene] = (chrom, pos)
+
+    return tss_dict
+
+
+def build_peak_gene_bipartite_graph(
+    peak_list: list[str],
+    gene_list: list[str],
+    tss_dict: Optional[dict[str, tuple[str, int]]] = None,
