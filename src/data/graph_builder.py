@@ -418,3 +418,23 @@ def build_peak_gene_bipartite_graph(
     peak_list: list[str],
     gene_list: list[str],
     tss_dict: Optional[dict[str, tuple[str, int]]] = None,
+    max_distance_bp: int = 50_000,
+    decay_rate: float = 20_000.0,
+) -> tuple[sp.csr_matrix, dict[str, list[str]]]:
+    """Build a regulatory bipartite affinity matrix B mapping ATAC peaks to genes.
+
+    Implements the biologically grounded regulatory proximity rule:
+        B_{p, g} = exp(-dist(p, TSS_g) / decay_rate)  if dist <= max_distance_bp
+                 = 0                                 otherwise
+
+    This explicitly resolves Reviewer Critique Section 8:
+    'ATAC peaks -> nearby/linked genes -> gene regulatory graph -> joint graph representation'
+
+    Parameters
+    ----------
+    peak_list : list[str]
+        List of ATAC peak identifiers (e.g., 'chr1-9776-10668' or 'chr1:1000-2000').
+    gene_list : list[str]
+        List of RNA gene identifiers.
+    tss_dict : dict or None
+        Optional dictionary mapping gene -> (chrom, tss_position).
