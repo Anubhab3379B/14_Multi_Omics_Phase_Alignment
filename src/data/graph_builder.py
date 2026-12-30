@@ -438,3 +438,23 @@ def build_peak_gene_bipartite_graph(
         List of RNA gene identifiers.
     tss_dict : dict or None
         Optional dictionary mapping gene -> (chrom, tss_position).
+        If None, computed using get_canonical_gene_tss().
+    max_distance_bp : int
+        Maximum regulatory genomic distance in base pairs (default: 50,000 bp = 50 kb).
+    decay_rate : float
+        Exponential decay length scale for regulatory affinity (default: 20,000 bp).
+
+    Returns
+    -------
+    B : scipy.sparse.csr_matrix [n_peaks × n_genes]
+        Bipartite regulatory affinity matrix.
+    peak_to_genes : dict[str, list[str]]
+        Dictionary mapping each peak to its linked target genes.
+    """
+    if tss_dict is None:
+        tss_dict = get_canonical_gene_tss(gene_list)
+
+    n_peaks = len(peak_list)
+    n_genes = len(gene_list)
+    gene_to_idx = {g: i for i, g in enumerate(gene_list)}
+
