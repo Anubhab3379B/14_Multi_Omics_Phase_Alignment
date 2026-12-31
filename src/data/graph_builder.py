@@ -458,3 +458,23 @@ def build_peak_gene_bipartite_graph(
     n_genes = len(gene_list)
     gene_to_idx = {g: i for i, g in enumerate(gene_list)}
 
+    # Index genes by chromosome for fast O(log N) proximity lookup
+    chrom_to_genes: dict[str, list[tuple[int, str, int]]] = {}
+    for g, (chrom, tss) in tss_dict.items():
+        if g in gene_to_idx:
+            idx = gene_to_idx[g]
+            chrom_to_genes.setdefault(chrom, []).append((tss, g, idx))
+
+    for chrom in chrom_to_genes:
+        chrom_to_genes[chrom].sort(key=lambda x: x[0])
+
+    rows, cols, data = [], [], []
+    peak_to_genes: dict[str, list[str]] = {}
+
+    for p_idx, peak in enumerate(peak_list):
+        coords = parse_genomic_coordinate(peak)
+        peak_to_genes[peak] = []
+        if coords is None:
+            # Fallback if coordinate cannot be parsed
+            continue
+
